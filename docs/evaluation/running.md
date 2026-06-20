@@ -33,6 +33,19 @@ LKJAGENT_MODEL=local-model \
 cargo run -p lkjagent-xtask -- benchmark run --suite tiny --data data/benchmark
 ```
 
+Before a real run, check the configured endpoint:
+
+```sh
+cargo run -p lkjagent-xtask -- benchmark endpoint-check
+```
+
+The preflight reads the same endpoint environment as a run:
+`LKJAGENT_ENDPOINT_URL`, `LKJAGENT_MODEL`, optional `LKJAGENT_API_KEY`, and
+optional `LKJAGENT_ENDPOINT_TIMEOUT_SECONDS`.
+
+Local endpoint setup details live in [local-endpoint-runbook.md](local-endpoint-runbook.md).
+Report facts for real model runs live in [real-model-reporting.md](real-model-reporting.md).
+
 The runner creates one compose project and one data directory per task. It
 starts the real `agent` service, sends prompts through `lkjagent send`, polls
 `lkjagent status` and `lkjagent log --full`, stops compose cleanly, judges the

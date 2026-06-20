@@ -11,6 +11,8 @@ fn report_rendering_includes_score_and_machine_fields() {
     assert!(tsv.contains("run_id\ttimestamp"));
     assert!(tsv.contains("a\tfamily"));
     assert!(markdown.contains("score: 1/2"));
+    assert!(markdown.contains("model: model"));
+    assert!(markdown.contains("endpoint: host"));
     assert!(markdown.contains("| b | family | fail | 0/1 | timeout | wrong |"));
 }
 

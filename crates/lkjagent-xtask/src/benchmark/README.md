@@ -9,6 +9,7 @@ comparison, and real Docker benchmark orchestration.
 
 - [args.rs](args.rs): benchmark command parser.
 - [docker.rs](docker.rs): docker compose command adapter.
+- [endpoint_check.rs](endpoint_check.rs): OpenAI-compatible endpoint preflight.
 - [meta.rs](meta.rs): run ids, git state, paths, and report writes.
 - [mod.rs](mod.rs): command dispatcher.
 - [real_run.rs](real_run.rs): real agent benchmark runner.

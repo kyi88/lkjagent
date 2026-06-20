@@ -48,6 +48,13 @@ pub fn render_markdown(entries: &[ReportEntry]) -> String {
         "score: {earned}/{possible}\npassed: {passed}/{}\n\n",
         entries.len()
     ));
+    if let Some(first) = entries.first() {
+        output.push_str("## Run Facts\n\n");
+        output.push_str(&format!("model: {}\n", first.model_label));
+        output.push_str(&format!("endpoint: {}\n", first.endpoint_host));
+        output.push_str("hardware: record manually\n");
+        output.push_str("context: record manually\n\n");
+    }
     output.push_str("| task | family | result | points | end | reason |\n");
     output.push_str("| --- | --- | --- | --- | --- | --- |\n");
     for entry in entries {

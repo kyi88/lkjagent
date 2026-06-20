@@ -1,5 +1,8 @@
 pub mod args;
 pub mod docker;
+pub mod endpoint_check;
+#[cfg(test)]
+mod endpoint_check_test_support;
 pub mod meta;
 pub mod real_run;
 pub mod wait;
@@ -14,6 +17,7 @@ pub fn run(args: &[String], root: &Path) -> i32 {
     match args::parse(args) {
         Ok(BenchmarkCommand::List) => list(),
         Ok(BenchmarkCommand::CheckCorpus) => check(),
+        Ok(BenchmarkCommand::EndpointCheck) => endpoint_check::run(root),
         Ok(BenchmarkCommand::Judge { task, workspace }) => judge(&task, &workspace),
         Ok(BenchmarkCommand::Run(args)) => real_run::run(root, &args),
         Ok(BenchmarkCommand::Compare {

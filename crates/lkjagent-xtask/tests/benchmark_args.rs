@@ -41,6 +41,13 @@ fn parses_benchmark_run_arguments() {
 }
 
 #[test]
+fn parses_endpoint_check_command() {
+    let args = strings(&["endpoint-check"]);
+
+    assert_eq!(parse(&args), Ok(BenchmarkCommand::EndpointCheck));
+}
+
+#[test]
 fn rejects_incomplete_benchmark_run_arguments() {
     let args = strings(&["run", "--suite", "tiny"]);
 

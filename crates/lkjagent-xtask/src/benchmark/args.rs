@@ -4,6 +4,7 @@ use std::path::PathBuf;
 pub enum BenchmarkCommand {
     List,
     CheckCorpus,
+    EndpointCheck,
     Judge {
         task: String,
         workspace: PathBuf,
@@ -27,6 +28,7 @@ pub fn parse(args: &[String]) -> Result<BenchmarkCommand, Vec<String>> {
     match args {
         [one] if one == "list" => Ok(BenchmarkCommand::List),
         [one] if one == "check-corpus" => Ok(BenchmarkCommand::CheckCorpus),
+        [one] if one == "endpoint-check" => Ok(BenchmarkCommand::EndpointCheck),
         [one, rest @ ..] if one == "judge" => parse_judge(rest),
         [one, rest @ ..] if one == "run" => parse_run(rest),
         [one, old_report, new_report] if one == "compare" => Ok(BenchmarkCommand::Compare {
@@ -102,7 +104,7 @@ fn usage() -> Vec<String> {
     vec![
         "benchmark failed".to_string(),
         "exit status: 2".to_string(),
-        "use: benchmark list | benchmark check-corpus | benchmark judge --task <id> --workspace <dir> | benchmark run --suite <name> --data <dir> | benchmark compare <old> <new>"
+        "use: benchmark list | benchmark check-corpus | benchmark endpoint-check | benchmark judge --task <id> --workspace <dir> | benchmark run --suite <name> --data <dir> | benchmark compare <old> <new>"
             .to_string(),
     ]
 }
